@@ -1,12 +1,17 @@
 #pragma once
 #include <QObject>
-class MyClass : public QObject {
- Q_OBJECT
+
+class MyClass : public QObject
+{
+    Q_OBJECT
+
 public:
- explicit MyClass(QObject *parent=nullptr);
- void raiseMySignal();
+    explicit MyClass(QObject *parent = nullptr);
+    void raiseMySignal();
+
 signals:
- void mySignal();
+    void mySignal();
+
 public slots:
- void mySlot();
+    void mySlot();
 };
