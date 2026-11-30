@@ -1,53 +1,35 @@
 #include "mainwindow.h"
-#include <QWidget>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPushButton>
-#include <QLineEdit>
-#include <QLabel>
+#include "ui_mainwindow.h"
 #include <QString>
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
 {
-    setWindowTitle("Harjoitus 7 - Laskuri");
-    auto *central = new QWidget(this);
-    auto *vertical = new QVBoxLayout(central);
+    ui->setupUi(this);
+    updateDisplay();
+}
 
-    labelInfo = new QLabel("Painiketta painettu 0 kertaa", central);
-    labelInfo->setObjectName("labelInfo");
+MainWindow::~MainWindow()
+{
+    delete ui;
+}
 
-    txtResult = new QLineEdit("0", central);
-    txtResult->setObjectName("txtResult");
-    txtResult->setReadOnly(true);
+void MainWindow::on_btnCount_clicked()
+{
+    counter++;
+    updateDisplay();
+}
 
-    btnCount = new QPushButton("Count", central);
-    btnCount->setObjectName("btnCount");
-    btnReset = new QPushButton("Reset", central);
-    btnReset->setObjectName("btnReset");
-
-    auto *buttons = new QHBoxLayout;
-    buttons->addWidget(btnCount);
-    buttons->addWidget(btnReset);
-    vertical->addWidget(labelInfo);
-    vertical->addWidget(txtResult);
-    vertical->addLayout(buttons);
-    setCentralWidget(central);
-
-    connect(btnCount, &QPushButton::clicked, this, [this]() {
-        ++counter;
-        updateDisplay();
-    });
-    connect(btnReset, &QPushButton::clicked, this, [this]() {
-        counter = 0;
-        updateDisplay();
-    });
-
-    resize(350, 150);
+void MainWindow::on_btnReset_clicked()
+{
+    counter = 0;
+    updateDisplay();
 }
 
 void MainWindow::updateDisplay()
 {
     QString s = QString::number(counter);
-    txtResult->setText(s);
-    labelInfo->setText("Painiketta painettu " + s + " kertaa");
+    ui->txtResult->setText(s);
+    ui->labelInfo->setText("Painiketta painettu " + s + " kertaa");
 }
